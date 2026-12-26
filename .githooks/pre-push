@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#JT-2026/12/26 - check every push for secrets and console files, then upload the large files
+set -u
+root="$(git rev-parse --show-toplevel)"
+refs="$(cat)"
+
+if ! printf '%s\n' "$refs" | bash "$root/tools/audit_push.sh" --hook "$1"; then
+	echo "Nothing was uploaded." >&2
+	exit 1
+fi
+
+if grep -qs 'filter=lfs' "$root/.gitattributes"; then
+	if ! command -v git-lfs >/dev/null 2>&1; then
+		echo "Git LFS is missing. Install it, then push again." >&2
+		exit 1
+	fi
+	printf '%s\n' "$refs" | git lfs pre-push "$@" || exit 1
+fi

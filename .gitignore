@@ -1,0 +1,17 @@
+#JT-2026/12/26 - this repository is public, so it holds only the page, pictures and code samples
+*
+!.gitignore
+!.githooks/
+!.githooks/pre-push
+!.githooks/allowed.txt
+!README.md
+!LICENSE.md
+!tools/
+!tools/audit_push.sh
+!media/
+!media/*.png
+!media/*.jpg
+!media/*.gif
+!samples/
+!samples/*.gd
+ps_icon.*

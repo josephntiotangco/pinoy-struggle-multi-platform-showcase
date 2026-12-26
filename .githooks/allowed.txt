@@ -1,0 +1,8 @@
+# Paths that may be pushed to this PUBLIC repository. One pattern per line.
+# There is no source art, game data or full code here, on purpose.
+^\.gitignore$
+^\.githooks/(pre-push|allowed\.txt)$
+^tools/audit_push\.sh$
+^(README|LICENSE)\.md$
+^media/[A-Za-z0-9_]+\.(png|jpg|gif)$
+^samples/[a-z0-9_]+\.gd$
